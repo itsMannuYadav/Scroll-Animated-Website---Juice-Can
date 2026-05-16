@@ -62,7 +62,8 @@ export const Hero = ({ sequence }: { sequence: any }) => {
                 animate={{ x: 0, opacity: 1 }}
                 exit={{ x: -100, opacity: 0 }}
                 transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-                style={{ maxWidth: '450px', zIndex: 10 }}
+                className="hero-left-content"
+                style={{ maxWidth: '450px', zIndex: 10, display: 'flex', flexDirection: 'column' }}
               >
                 <motion.span style={{ color: 'var(--theme-color)', fontWeight: 600, fontSize: '0.9rem', letterSpacing: '0.2em' }}>
                   NEW ARRIVAL
@@ -85,11 +86,11 @@ export const Hero = ({ sequence }: { sequence: any }) => {
           </AnimatePresence>
 
           {/* Right Navigation */}
-          <div style={{ position: 'absolute', right: '40px', top: '50%', transform: 'translateY(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2rem', zIndex: 20 }}>
+          <div className="hero-right-nav" style={{ position: 'absolute', right: '40px', top: '50%', transform: 'translateY(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2rem', zIndex: 20 }}>
             <div style={{ fontSize: '2rem', fontWeight: 800, opacity: 0.2, letterSpacing: '0.1em' }}>
               {activeVariant.index}
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'inherit', alignItems: 'center', gap: '1rem' }}>
               <button 
                 onClick={prevVariant}
                 style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', fontSize: '0.7rem', fontWeight: 600, opacity: 0.6 }}
@@ -97,7 +98,7 @@ export const Hero = ({ sequence }: { sequence: any }) => {
                 <ChevronUp size={20} />
                 PREV
               </button>
-              <div style={{ width: '1px', height: '60px', background: 'var(--text-color)', opacity: 0.2 }} />
+              <div className="hero-right-nav-divider" style={{ width: '1px', height: '60px', background: 'var(--text-color)', opacity: 0.2 }} />
               <button 
                 onClick={nextVariant}
                 style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', fontSize: '0.7rem', fontWeight: 600, opacity: 0.6 }}
